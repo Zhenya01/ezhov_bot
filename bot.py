@@ -232,31 +232,32 @@ application.add_handler(CommandHandler('publish_tiktoks', tiktok_module.publish_
                                        filters=filters.Chat(chat_id=cfg.CHATS['ADMINS_LIST'])))
 application.add_handler(CommandHandler('publish_video_evening', tiktok_module.publish_video_evening_results,
                                        filters=filters.Chat(chat_id=cfg.CHATS['ADMINS_LIST'])))
+
 # CommandHandler("send_tiktok", tiktok_module.waiting_for_tiktok, filters=filters.ChatType.PRIVATE),
 # CommandHandler("start", tiktok_module.waiting_for_tiktok, filters=filters.Regex(rf'{SEND_TIKTOK_DEEPLINK}') & filters.ChatType.PRIVATE),
-application.add_handler(
-    MessageHandler(filters.StatusUpdate.NEW_CHAT_MEMBERS & filters.Chat(chat_id=cfg.CHANNEL_GROUP_ID),
-                   chat_management_module.kick_from_group))
-application.add_handler(
-    MessageHandler(filters.StatusUpdate.NEW_CHAT_MEMBERS & filters.Chat(chat_id=cfg.TEST_CHANNEL_GROUP_ID),
-                   chat_management_module.kick_from_group))
+# application.add_handler(
+#     MessageHandler(filters.StatusUpdate.NEW_CHAT_MEMBERS & filters.Chat(chat_id=cfg.CHANNEL_GROUP_ID),
+#                    chat_management_module.kick_from_group))
+# application.add_handler(
+#     MessageHandler(filters.StatusUpdate.NEW_CHAT_MEMBERS & filters.Chat(chat_id=cfg.TEST_CHANNEL_GROUP_ID),
+#                    chat_management_module.kick_from_group))
 application.add_handler(MessageHandler(filters.StatusUpdate.NEW_CHAT_MEMBERS & filters.StatusUpdate.LEFT_CHAT_MEMBER,
-                                       chat_management_module.remove_join_left_message))
+                                       chat_management_module.remove_status_message))
 # application.add_handler(MessageHandler(filters.StatusUpdate.LEFT_CHAT_MEMBER,
 #                                        chat_management_module.remove_join_left_message))
 # application.add_handler(MessageHandler(filters.Chat(chat_id=cfg.TEST_FORUM_ID) & filters.User(user_id=cfg.TEST_STREAMER_USER_ID), forward_posts.forward_post))
 # application.add_handler(MessageHandler(filters.Chat(chat_id=cfg.FORUM_ID) & filters.User(user_id=[cfg.STREAMER_USER_ID, cfg.CHANNEL_ID]), forward_posts.forward_post))
 # application.add_handler(MessageHandler(filters.Chat(chat_id=cfg.TEST_FORUM_ID) & filters.User(user_id=cfg.STREAMER_USER_ID), forward_posts.forward_post))
 application.add_handler(MessageHandler(filters.StatusUpdate.NEW_CHAT_TITLE,
-                                       chat_management_module.schedule_remove_rename_message))
+                                       chat_management_module.schedule_remove_message))
 application.add_handler(MessageHandler(filters.Chat(chat_id=cfg.TEST_CHANNEL_ID), forward_posts.forward_post_from_channel))
 application.add_handler(MessageHandler(filters.Chat(chat_id=cfg.CHANNEL_ID), forward_posts.forward_post_from_channel))
 
 # application.add_handler(MessageHandler(filters.Chat(chat_id=cfg.TEST_CHANNEL_ID), forward_posts.forward_to_comments))
 application.add_handler(MessageHandler(filters.VIDEO & filters.ChatType.PRIVATE,
                                        tiktok_module.got_tiktok_file))
-application.add_handler(MessageHandler(filters.StatusUpdate.NEW_CHAT_MEMBERS | filters.StatusUpdate.LEFT_CHAT_MEMBER,
-                                       chat_management_module.remove_join_left_message))
+application.add_handler(MessageHandler(filters.StatusUpdate.NEW_CHAT_MEMBERS | filters.StatusUpdate.LEFT_CHAT_MEMBER | filters.StatusUpdate.PINNED_MESSAGE,
+                                       chat_management_module.remove_status_message))
 application.add_handler(MessageHandler(filters.Chat(cfg.FORUM_ID) & filters.ALL,
                                        channel_points_module.add_points_for_comment))
 application.add_handler(CallbackQueryHandler(channel_points_module.reward_moderation,

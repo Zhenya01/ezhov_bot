@@ -104,7 +104,7 @@ async def unmute_chatter(update: Update, context: ContextTypes.DEFAULT_TYPE):
                                         parse_mode=ParseMode.HTML)
 
 
-async def delete_muted_message(context: ContextTypes.DEFAULT_TYPE):
+async def delete_message(context: ContextTypes.DEFAULT_TYPE):
     chat_id = context.job.data['chat_id']
     message_id = context.job.data['message_id']
     await context.bot.delete_message(chat_id, message_id)
@@ -113,7 +113,7 @@ async def delete_muted_message(context: ContextTypes.DEFAULT_TYPE):
 async def kick_from_group(update: Update, context: ContextTypes.DEFAULT_TYPE):
     print('KICK_FROM_GROUP_START')
     if update.effective_user.id not in cfg.config_data['GROUP_LIST']:
-        await remove_join_left_message(update, context)
+        await remove_status_message(update, context)
         message = await update.message.reply_photo(open('media/uhodi.png', 'rb'),
                                                     'Этот чат не чат, тут Eжов за сообщениями в группе следит')
         message_id = message.message_id
@@ -126,7 +126,6 @@ async def kick_from_group(update: Update, context: ContextTypes.DEFAULT_TYPE):
                                                data={'user_to_kick': update.message.from_user.id,
                                                      'chat_to_kick_from': update.message.chat.id,
                                                      'message_to_delete': message_id})
-        context.bot.delete_message()
 
 
 async def kick_after_wait(context: ContextTypes.DEFAULT_TYPE):
@@ -138,13 +137,13 @@ async def kick_after_wait(context: ContextTypes.DEFAULT_TYPE):
     await context.bot.delete_message(chat_id, message_id)
 
 
-async def remove_join_left_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    logger.debug('Удаляем сообщение о заходе/выходе участника')
-    await schedule_remove_rename_message(update, context)
+async def remove_status_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    logger.debug('Удаляем сообщение о заходе/выходе участника / закреплении сообщения')
+    await schedule_remove_message(update, context)
 
 
-async def schedule_remove_rename_message(update: Update,
-                                         context: ContextTypes.DEFAULT_TYPE):
+async def schedule_remove_message(update: Update,
+                                  context: ContextTypes.DEFAULT_TYPE):
     logger.debug('Добавляем таск на удаление сообщения в job_queue')
     logger.debug(f'До удаления: chat_id - {update.effective_chat.id}\n'
                  f'             message_id - {update.effective_message.message_id}')

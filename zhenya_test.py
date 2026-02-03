@@ -10,7 +10,7 @@ import info_messages
 from logging_settings import logger
 from cfg import application
 
-with open('config_test.yaml', "r") as yamlfile:
+with open('config_test.yaml', "r", encoding="utf-8") as yamlfile:
     test_config_data = yaml.load(yamlfile, Loader=yaml.FullLoader)
 
 

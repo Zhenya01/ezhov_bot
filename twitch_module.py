@@ -93,9 +93,7 @@ async def post_stream_live_notification(data):
             await application.bot.send_message(cfg.FORUM_ID, notification_text,
                                                message_thread_id=cfg.config_data['CHATS']['FORUM_THREADS'][thread])
             await asyncio.sleep(5)
-        msg = await application.bot.send_message(cfg.CHANNEL_ID, notification_text)
-        application.bot_data['searching_for_post'] = True
-        application.bot_data['post_message_text'] = msg.text
+        await application.bot.send_message(cfg.CHANNEL_ID, notification_text)
     else:
         logger.info('Loudness is set to "silent". Setting loudness to "loud"')
         application.bot_data['silent'] = False

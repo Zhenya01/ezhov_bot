@@ -62,10 +62,10 @@ current_os = platform.system()
 config_name = 'config_test.yaml' if current_os == 'Windows' else 'config.yaml'
 config_test_name = 'config.yaml' if current_os == 'Windows' else 'config_test.yaml'
 
-with open(config_name, "r") as yamlfile:
+with open(config_name, "r", encoding="utf-8") as yamlfile:
     config_data = yaml.load(yamlfile, Loader=yaml.FullLoader)
 
-with open(config_test_name, "r") as yamlfile:
+with open(config_test_name, "r", encoding="utf-8") as yamlfile:
     config_test_data = yaml.load(yamlfile, Loader=yaml.FullLoader)
 
 API_TOKEN = config_data["BOT"]["TOKEN"]

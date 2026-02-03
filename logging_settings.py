@@ -28,12 +28,28 @@ logger = logging.getLogger(__name__)
 
 class FilterRepeatingBot(logging.Filter):
     def filter(self, record: logging.LogRecord):
-        return not (record.getMessage().endswith('Entering: get_updates')
-                    or record.getMessage().endswith('Exiting: get_updates')
-                    or record.getMessage().endswith('No new updates found.')
-                    or record.getMessage().endswith('()')
-                    or record.getMessage().endswith('Entering: send_message')
-                    or record.getMessage().endswith('Exiting: send_message'))
+
+        msg = record.getMessage()
+
+        noisy_suffixes = (
+            "No new updates found.",
+        )
+
+        noisy_prefixes = (
+            "Entering: get_updates",
+            "Exiting: get_updates",
+            "Entering: send_message",
+            "Exiting: send_message",
+        )
+
+        if msg.startswith(noisy_prefixes):
+            return False
+        if msg.endswith(noisy_suffixes):
+            return False
+        if "getUpdates" in msg:
+            return False
+
+        return True
 
 
 class FilterRepeatingApplication(logging.Filter):
@@ -52,4 +68,8 @@ logging.getLogger('telegram._bot').addFilter(FilterRepeatingBot())
 logging.getLogger('telegram.ext._application').addFilter(FilterRepeatingApplication())
 logging.getLogger('httpx._client').addFilter(FilterRepeatingClient())
 logging.getLogger('mtprotosender').setLevel(logging.INFO)
+logging.getLogger("httpx").setLevel(logging.WARNING)
+logging.getLogger("httpcore").setLevel(logging.WARNING)
+logging.getLogger("telegram").setLevel(logging.INFO)
+logging.getLogger("httpcore._trace").setLevel(logging.WARNING)
 
