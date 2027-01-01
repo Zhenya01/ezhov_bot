@@ -12,29 +12,29 @@ from database import delete_in_chat_message
 from logging_settings import logger
 
 
-async def forward_post(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    await channel_points_module.add_points_for_comment(update, context)
-    thread_id = update.message.message_thread_id
-    threads = cfg.config_data['CHATS']['FORUM_THREADS']
-    logger.debug(f'Thread_id - {thread_id}, Posts_thread_id - {threads["posts"]}')
-    if thread_id in [threads['posts'], threads['tiktoks'], threads['ezhov_news'],
-                     threads['frontend_vlog'], threads['zhizhov']]:
-        logger.debug('Forwarding post to comments(checking streamer)')
-        if update.effective_user.id in [cfg.STREAMER_USER_ID]:
-            if update.message.media_group_id:
-                await handle_media_group_forwarding(update, context, update.message.chat_id, update.message.chat_id)
-                await handle_media_group_forwarding(update, context, cfg.CHANNEL_ID, update.message.chat_id)
-            else:
-                logger.debug('forwarding post to comments')
-                await context.bot.forward_message(update.message.chat_id,
-                                                  update.message.chat_id,
-                                                  update.message.message_id)
-                logger.debug('forwarding post to channel')
-                await asyncio.sleep(3)
-                await context.bot.forward_message(cfg.CHANNEL_ID,
-                                                        update.message.chat_id,
-                                                        update.message.message_id)
-                await asyncio.sleep(3)
+# async def forward_post(update: Update, context: ContextTypes.DEFAULT_TYPE):
+#     await channel_points_module.add_points_for_comment(update, context)
+#     thread_id = update.message.message_thread_id
+#     threads = cfg.config_data['CHATS']['FORUM_THREADS']
+#     logger.debug(f'Thread_id - {thread_id}, Posts_thread_id - {threads["posts"]}')
+#     if thread_id in [threads['posts'], threads['tiktoks'], threads['ezhov_news'],
+#                      threads['frontend_vlog'], threads['zhizhov']]:
+#         logger.debug('Forwarding post to comments(checking streamer)')
+#         if update.effective_user.id in [cfg.STREAMER_USER_ID]:
+#             if update.message.media_group_id:
+#                 await handle_media_group_forwarding(update, context, update.message.chat_id, update.message.chat_id)
+#                 await handle_media_group_forwarding(update, context, cfg.CHANNEL_ID, update.message.chat_id)
+#             else:
+#                 logger.debug('forwarding post to comments')
+#                 await context.bot.forward_message(update.message.chat_id,
+#                                                   update.message.chat_id,
+#                                                   update.message.message_id)
+#                 logger.debug('forwarding post to channel')
+#                 await asyncio.sleep(3)
+#                 await context.bot.forward_message(cfg.CHANNEL_ID,
+#                                                         update.message.chat_id,
+#                                                         update.message.message_id)
+#                 await asyncio.sleep(3)
 
 
 async def forward_post_from_channel(update: Update, context: ContextTypes.DEFAULT_TYPE):
